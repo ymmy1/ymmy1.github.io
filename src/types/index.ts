@@ -1,4 +1,4 @@
-import type { ReactNode, ComponentType } from 'react';
+import type { ReactNode } from 'react';
 
 export type Theme = 'japan' | 'minimal';
 
@@ -22,21 +22,5 @@ export interface Project {
   content: ReactNode;
   languages: Language[];
   links: ProjectLink[];
-  labelClass?: string;
-  label?: string;
-}
-
-export interface Skill {
-  name: string;
-  icon: string | ComponentType<{ size?: number; className?: string }>;
-  category: string;
-}
-
-export interface LinkedInAssessment {
-  name: string;
-  icon: string;
-  top: number;
-  pool: string;
-  year: number;
-  borderColor: string;
+  labelClass?: 'new_project' | 'favorite_project';
 }

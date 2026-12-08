@@ -9,73 +9,49 @@
 }
 
 :root {
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Josefin Slab', serif;
+  --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', Georgia, serif;
 
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 2.5rem;
-  --space-xl: 4rem;
-  --space-2xl: 6rem;
+  --radius-sm: 3px;
+  --radius-md: 6px;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-
+  --page-max: 1200px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --transition: 0.25s ease;
+
+  // Paper grain, tiled.
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
 }
 
 body {
   font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
   background-color: var(--color-bg);
   color: var(--color-text);
-  line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-/* Hide scrollbar */
-::-webkit-scrollbar {
-  display: none;
-}
-
-/* Fixed background wrapper — all content sections below the hero */
-.content-wrapper {
-  position: relative;
-  background-attachment: fixed;
-  background-size: cover;
-  background-position: center;
-}
-
-/* Section base */
-section {
-  padding: var(--space-2xl) var(--space-lg);
-  position: relative;
-  background: var(--color-surface);
+::selection {
+  background: rgba(var(--color-accent-rgb), 0.3);
+  color: var(--color-text);
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-body);
+  font-family: var(--font-display);
+  font-weight: 600;
   color: var(--color-text);
-  line-height: 1.2;
-}
-
-/* Section headings */
-.section-title {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 700;
-  text-align: center;
-  margin-bottom: var(--space-xl);
-  padding-bottom: var(--space-sm);
-  border-bottom: 1px solid var(--color-heading-border);
-  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 a {
@@ -88,21 +64,172 @@ img {
   display: block;
 }
 
-/* Scroll-reveal */
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Everything below the hero */
+.content-wrapper {
+  position: relative;
+  isolation: isolate;
+  background: var(--color-bg);
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: var(--grain);
+    opacity: var(--grain-opacity);
+  }
+}
+
+/* ── Chapters: one per section, with a vertical Japanese label in the margin ── */
+.chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: clamp(1.25rem, 3vw, 3rem);
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: clamp(4rem, 8vw, 6.25rem) var(--gutter);
+
+  & + & {
+    border-top: 1px solid var(--color-line);
+  }
+
+  &__mark {
+    position: sticky;
+    top: 5.5rem;
+    align-self: start;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.55rem;
+    color: var(--color-accent);
+
+    span {
+      writing-mode: vertical-rl;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.4em;
+    }
+
+    &::after {
+      content: '';
+      width: 1px;
+      height: 4.5rem;
+      background: linear-gradient(var(--color-line-strong), transparent);
+    }
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__title {
+    font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+    letter-spacing: -0.01em;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+
+  &__intro {
+    max-width: 36rem;
+    margin: calc(-1 * clamp(1rem, 2vw, 1.75rem)) 0 clamp(2rem, 4vw, 3rem);
+    color: var(--color-text-secondary);
+  }
+
+  @media (max-width: 760px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    &__mark {
+      position: static;
+      flex-direction: row;
+      margin-bottom: 0.9rem;
+      padding-top: 0;
+
+      span {
+        writing-mode: horizontal-tb;
+        font-size: 0.9rem;
+        letter-spacing: 0.3em;
+      }
+
+      &::after {
+        width: 3rem;
+        height: 1px;
+        background: linear-gradient(90deg, var(--color-line-strong), transparent);
+      }
+    }
+  }
+}
+
+/* ── Underlined text links ── */
+.text-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  list-style: none;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-line-strong);
+  padding-bottom: 0.1rem;
+  transition:
+    color var(--transition),
+    border-color var(--transition);
+
+  .arrow {
+    font-size: 0.85em;
+    color: var(--color-muted);
+    transition:
+      transform var(--transition),
+      color var(--transition);
+  }
+
+  &:hover {
+    color: var(--color-accent);
+    border-color: var(--color-accent);
+
+    .arrow {
+      color: var(--color-accent);
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+/* ── Scroll reveal ── */
 .fade-bottom {
   opacity: 0;
-  transform: translateY(30px);
+  transform: translateY(14px);
   transition:
-    opacity 0.6s ease,
-    transform 0.6s ease;
+    opacity 0.8s ease,
+    transform 0.8s ease;
 
   &.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
   .fade-bottom {
     opacity: 1;
     transform: none;
@@ -110,12 +237,12 @@ img {
   }
 }
 
-/* Theme-switch fade overlay */
+/* ── Theme-switch fade overlay ── */
 .theme-fade {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #0a0a14;
+  background: #120b2d;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.26s ease;

@@ -1,40 +1,46 @@
+// Japan: dusk in the garden. The page continues from the hero's foreground
+// (#120b2d) into night, with sakura pink and lantern amber as the only accents.
 :root[data-theme='japan'] {
-  --color-bg: #0d0b12;
-  --color-surface: rgba(13, 11, 18, 0.75);
-  --color-surface-solid: #13101e;
-  --color-accent: #ff6b9d;
-  --color-accent2: #f5c518;
-  --color-accent-rgb: 255, 107, 157;
-  --color-text: #f0eee8;
-  --color-text-secondary: rgba(240, 238, 232, 0.65);
-  --color-muted: rgba(240, 238, 232, 0.4);
-  --color-border: rgba(255, 107, 157, 0.2);
-  --color-border-strong: rgba(255, 107, 157, 0.45);
-  --color-heading-border: rgba(255, 107, 157, 0.25);
-  --font-display: 'Josefin Slab', serif;
+  color-scheme: dark;
+  --color-bg: #120b2d;
+  --color-raised: #1c1538;
+  --color-text: #f4ece4;
+  --color-text-secondary: rgba(244, 236, 228, 0.76);
+  --color-muted: rgba(244, 236, 228, 0.55);
+  --color-line: rgba(244, 236, 228, 0.13);
+  --color-line-strong: rgba(244, 236, 228, 0.3);
+  --color-accent: #ff9ec0;
+  --color-accent-rgb: 255, 158, 192;
+  --color-glow: #ffc978;
+  --color-seal: #dd4a30;
+  --color-paper: #f8f2e9;
+  --hero-ink: #ffffff;
+  --hero-ink-soft: rgba(255, 255, 255, 0.9);
+  --grain-opacity: 0.06;
+  --shadow-print: 0 18px 40px rgba(4, 2, 14, 0.55);
 }
 
+// Minimal: sumi ink on washi paper, with a vermilion seal.
 :root[data-theme='minimal'] {
-  --color-bg: #0a0a14;
-  --color-surface: rgba(16, 16, 26, 0.88);
-  --color-surface-solid: #12121e;
-  --color-accent: #6366f1;
-  --color-accent2: #a5b4fc;
-  --color-accent-rgb: 99, 102, 241;
-  --color-text: #e5e5e5;
-  --color-text-secondary: rgba(229, 229, 229, 0.6);
-  --color-muted: rgba(229, 229, 229, 0.35);
-  --color-border: rgba(99, 102, 241, 0.18);
-  --color-border-strong: rgba(99, 102, 241, 0.45);
-  --color-heading-border: rgba(99, 102, 241, 0.25);
-  --font-display: 'Inter', system-ui, sans-serif;
+  color-scheme: light;
+  --color-bg: #f3eee6;
+  --color-raised: #fbf8f3;
+  --color-text: #1f1a16;
+  --color-text-secondary: rgba(31, 26, 22, 0.8);
+  --color-muted: rgba(31, 26, 22, 0.64);
+  --color-line: rgba(31, 26, 22, 0.13);
+  --color-line-strong: rgba(31, 26, 22, 0.32);
+  --color-accent: #b3341f;
+  --color-accent-rgb: 179, 52, 31;
+  --color-glow: #8f4f0e;
+  --color-seal: #c43a24;
+  --color-paper: #fffdf9;
+  --hero-ink: #1f1a16;
+  --hero-ink-soft: rgba(31, 26, 22, 0.78);
+  --grain-opacity: 0.1;
+  --shadow-print: 0 14px 30px rgba(70, 48, 26, 0.16);
 }
 
-:root[data-theme='minimal'] .content-wrapper {
-  background:
-    radial-gradient(ellipse 90% 45% at 100% 0%,   rgba(99, 102, 241, 0.08) 0%, transparent 65%),
-    radial-gradient(ellipse 70% 55% at 0%   100%,  rgba(99, 102, 241, 0.05) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 30% at 50%  50%,   rgba(99, 102, 241, 0.03) 0%, transparent 70%),
-    #0a0a14;
-  background-attachment: fixed;
+:root[data-theme='japan'] .content-wrapper {
+  background: linear-gradient(180deg, #120b2d 0%, #100927 40%, #0c0720 100%);
 }

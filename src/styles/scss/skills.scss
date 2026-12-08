@@ -1,72 +1,36 @@
-.skills-section {}
+.skills {
+  border-top: 1px solid var(--color-line);
 
-.skills-groups {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
-  max-width: 960px;
-  margin: 0 auto;
-}
+  &__row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 0.5rem 2.5rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--color-line);
 
-.skills-group {
-  &__label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--color-accent);
-    margin-bottom: var(--space-md);
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  &__grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-  }
-}
-
-.skill-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  width: 80px;
-  cursor: default;
-  transition: transform var(--transition);
-
-  &:hover {
-    transform: translateY(-4px);
-
-    .skill-item__name {
-      color: var(--color-accent);
+    @media (max-width: 640px) {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
-  &__icon {
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
-    border-radius: var(--radius-sm);
+  &__label {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text);
   }
 
-  &__name {
-    font-size: 0.72rem;
-    font-weight: 500;
+  &__items {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.3rem;
     color: var(--color-text-secondary);
-    text-align: center;
-    transition: color var(--transition);
-  }
-}
 
-@media (max-width: 600px) {
-  .skill-item {
-    width: 64px;
-
-    &__icon {
-      width: 42px;
-      height: 42px;
+    li:not(:last-child)::after {
+      content: '·';
+      margin: 0 0.6rem;
+      color: var(--color-muted);
     }
   }
 }

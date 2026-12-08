@@ -1,5 +1,3 @@
-import favorite from '../../assets/AVIF/projects/favorite.avif';
-import newL from '../../assets/AVIF/projects/new.avif';
 import inProgress from '../../assets/AVIF/projects/in-progress.avif';
 
 import projectImg1 from '../../assets/AVIF/projects/PC/flackyChat.avif';
@@ -19,6 +17,12 @@ import PreviewIcon from '@mui/icons-material/Preview';
 import type { Project } from '../../types';
 
 export { inProgress };
+
+/** Small text tag shown next to a project's name. */
+export const projectTags: Record<NonNullable<Project['labelClass']>, string> = {
+  new_project: 'New',
+  favorite_project: 'Favorite',
+};
 
 const disneyContent = (
   <>
@@ -92,7 +96,6 @@ const appleContent = (
 export const api: Project[] = [
   {
     labelClass: 'new_project',
-    label: newL,
     name: 'iPhone Landing Page',
     desc: 'Three + GSAP',
     img: projectImg13,
@@ -176,7 +179,6 @@ export const api: Project[] = [
   },
   {
     labelClass: 'favorite_project',
-    label: favorite,
     name: 'FlackyChat',
     desc: 'React + Firebase',
     img: projectImg1,

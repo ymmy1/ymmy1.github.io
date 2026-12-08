@@ -204,25 +204,23 @@ export default function Sakura({ bg, theme, switchTheme }: SakuraProps) {
         <NavBar showThemeToggle theme={theme} switchTheme={switchTheme} />
 
         <div className='hero-content'>
-          <h1 className='hero-name__text'>Oleg Nosyrev</h1>
-          <p className='hero-footer__title'>
-            Software Engineer — Frontend-Leaning Full Stack
+          <h1 className='hero-name'>Oleg Nosyrev</h1>
+          <p className='hero-role'>
+            Software engineer, frontend-leaning full stack
           </p>
           <a
-            className='hero-footer__resume'
+            className='hero-cta'
             href={resume}
             target='_blank'
             rel='noreferrer'
           >
-            ↓ Resume
+            Resume <span className='arrow' aria-hidden='true'>↗</span>
           </a>
         </div>
 
         {isJapan && (
           <img className='hero-rocks' src={rocksImg} alt='' aria-hidden />
         )}
-
-        <div className='scroll-indicator' aria-hidden />
       </div>
     </Parallax>
   );

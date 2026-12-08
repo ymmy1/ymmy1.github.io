@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Modal from '@mui/material/Modal';
 import Fade from '@mui/material/Fade';
 import CloseIcon from '@mui/icons-material/Close';
+import { projectTags } from './API/projectsApi';
 import type { Project } from '../types';
 
 interface ProjectModalProps {
@@ -11,26 +12,21 @@ interface ProjectModalProps {
 }
 
 export default function ProjectModal({ project, onClose, onClosingStart }: ProjectModalProps) {
-  const [open, setOpen] = useState(false);
-  const [data, setData] = useState<Project | null>(null);
+  // The parent keeps `project` set until the fade-out finishes, so the content
+  // stays visible while the modal closes.
+  const [closing, setClosing] = useState(false);
+  const [prevProject, setPrevProject] = useState(project);
+  if (project !== prevProject) {
+    setPrevProject(project);
+    setClosing(false);
+  }
 
-  useEffect(() => {
-    if (project) {
-      setData(project);
-      setOpen(true);
-    } else if (data) {
-      setOpen(false);
-    }
-  }, [project]); // eslint-disable-line react-hooks/exhaustive-deps
+  const open = project !== null && !closing;
+  const data = project;
 
   const handleClose = () => {
     onClosingStart();
-    setOpen(false);
-  };
-
-  const handleExited = () => {
-    setData(null);
-    onClose();
+    setClosing(true);
   };
 
   return (
@@ -40,18 +36,19 @@ export default function ProjectModal({ project, onClose, onClosingStart }: Proje
       aria-labelledby='modal-title'
       closeAfterTransition
     >
-      <Fade in={open} onExited={handleExited} timeout={400}>
-        <div className={`modal-box ${data?.labelClass ?? ''}`}>
+      <Fade in={open} onExited={onClose} timeout={350}>
+        <div className='modal-box'>
           <button className='modal-box__close' onClick={handleClose} aria-label='Close'>
             <CloseIcon />
           </button>
 
-          {data?.labelClass && data.label && (
-            <img className='modal-box__badge' src={data.label} alt={data.labelClass} />
-          )}
-
-          <h2 id='modal-title' className='modal-box__title'>{data?.name}</h2>
-          <p className='modal-box__subtitle'>{data?.desc}</p>
+          <div className='modal-box__head'>
+            <h2 id='modal-title' className='modal-box__title'>{data?.name}</h2>
+            {data?.labelClass && (
+              <span className='modal-box__tag'>{projectTags[data.labelClass]}</span>
+            )}
+          </div>
+          <p className='modal-box__stack'>{data?.desc}</p>
 
           <div className='modal-box__body'>
             <a
@@ -60,10 +57,10 @@ export default function ProjectModal({ project, onClose, onClosingStart }: Proje
               target='_blank'
               rel='noreferrer'
             >
-              <img src={data?.img} alt={`${data?.name} preview`} />
+              <img src={data?.img} alt={`${data?.name} on desktop and mobile`} />
             </a>
 
-            <div className='modal-box__right'>
+            <div>
               <p className='modal-box__desc'>{data?.content}</p>
 
               <ul className='modal-box__links'>
@@ -81,7 +78,7 @@ export default function ProjectModal({ project, onClose, onClosingStart }: Proje
                 ))}
               </ul>
 
-              <div className='modal-box__bar'>
+              <div className='modal-box__bar' aria-hidden='true'>
                 {data?.languages?.map((lng) => (
                   <div
                     key={lng.name}
@@ -92,7 +89,7 @@ export default function ProjectModal({ project, onClose, onClosingStart }: Proje
               </div>
               <ul className='modal-box__lang-list'>
                 {data?.languages?.map((lng) => (
-                  <li key={lng.name} className={`modal-box__lang-item ${lng.name}`}>
+                  <li key={lng.name} className='modal-box__lang-item'>
                     {lng.summary}
                   </li>
                 ))}

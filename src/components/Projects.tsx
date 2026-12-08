@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import Chapter from './Chapter';
 import ProjectBox from './ProjectBox';
 import ProjectModal from './ProjectModal';
 import { api } from './API/projectsApi';
@@ -19,14 +20,13 @@ export default function Projects() {
   const onClosingStart = () => { closeGuardRef.current = Date.now(); };
 
   return (
-    <section id='projects' className='projects-section'>
-      <h1 className='section-title'>Projects</h1>
+    <Chapter id='projects' mark='作品' title='Projects' intro='Personal and course projects.'>
       <div className='projects-grid' ref={gridRef}>
         {api.map((item) => (
           <ProjectBox key={item.name} project={item} onOpen={onOpen} />
         ))}
       </div>
       <ProjectModal project={project} onClose={onClose} onClosingStart={onClosingStart} />
-    </section>
+    </Chapter>
   );
 }
