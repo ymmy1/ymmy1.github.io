@@ -20,7 +20,7 @@ export default function AboutSection() {
             <span className='about-stat__label'>Years of Experience</span>
           </div>
           <div className='about-stat'>
-            <span className='about-stat__value'>2+</span>
+            <span className='about-stat__value'>3</span>
             <span className='about-stat__label'>Startups Launched</span>
           </div>
           <div className='about-stat'>

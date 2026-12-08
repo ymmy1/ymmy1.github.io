@@ -27,7 +27,7 @@ function getJapanBg(): { hero: string; ed: string } {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState<Theme>('minimal');
+  const [theme, setTheme] = useState<Theme>('japan');
   const [heroBg, setHeroBg] = useState<string | null>(null);
   const [edBg, setEdBg] = useState<string | null>(null);
   const [fading, setFading] = useState(false);
