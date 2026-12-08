@@ -61,9 +61,8 @@ const roles: Role[] = [
         <strong>40%</strong> and integration errors by <strong>60%</strong>.
       </>,
       <>
-        Upgraded the product from React <strong>15 to 17</strong> without
-        breaking a feature, working opposite day and night shifts with an
-        intern so the work ran around the clock.
+        Led the upgrade from React <strong>15 to 18.2</strong> with an intern:
+        three major versions, without breaking a feature.
       </>,
     ],
     stack: ['React', 'TypeScript', 'JavaScript', 'Emotion', 'SCSS', 'React Charts'],
