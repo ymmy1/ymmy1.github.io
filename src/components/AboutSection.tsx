@@ -6,9 +6,9 @@ import { EMAIL, LINKEDIN_URL } from '../links';
 import '../styles/scss/about.scss';
 
 const record = [
-  { year: '2014', event: 'World Championships, Daytona Beach', place: '11th' },
-  { year: '2013', event: 'World Championships, Sofia', place: '10th' },
-  { year: '2012', event: 'European Championships, St Petersburg', place: '5th' },
+  { year: '2014', event: 'World Championships, Daytona Beach, USA', place: '11th' },
+  { year: '2013', event: 'World Championships, Sofia, Bulgaria', place: '10th' },
+  { year: '2012', event: 'European Championships, St Petersburg, Russia', place: '5th' },
 ];
 
 export default function AboutSection() {
